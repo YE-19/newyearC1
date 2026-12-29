@@ -539,7 +539,7 @@ export default function GiftClient({ data }: Props) {
               clipPath: 'path("M60 105 C 60 105, 5 65, 5 32 C 5 15, 20 6, 36 6 C 48 6, 56 15, 60 24 C 64 15, 72 6, 84 6 C 100 6, 115 15, 115 32 C 115 65, 60 105, 60 105 Z")',
             }}>
               <Image
-                src="/images/pic1.jpg"
+                src="/images/pic6.jpg"
                 alt="New Year Letter Photo"
                 fill
                 style={{ objectFit: 'cover' }}
@@ -732,9 +732,18 @@ export default function GiftClient({ data }: Props) {
                   className="memory-video"
                   controls
                   playsInline
+                  muted
                   preload="metadata"
                   poster="/images/cover.jpg"
                   aria-label={video.title}
+                  onPlay={(event) => {
+                    event.currentTarget.muted = true
+                    event.currentTarget.volume = 0
+                  }}
+                  onVolumeChange={(event) => {
+                    event.currentTarget.muted = true
+                    event.currentTarget.volume = 0
+                  }}
                 >
                   <source src={video.src} type="video/mp4" />
                   Your browser does not support video playback.
